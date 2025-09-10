@@ -1,2 +1,2 @@
 # wuffifreunde
-Cooles Wuffis am start
+Gruppenprojekt der FRA UAS im Fach Programming Exercises. Ziel war die Entwicklung einer Webseite und App für Hundevermittlungseinrichtungen. Die Plattform stellt Hunde vor, zeigt Vermittlungsinformationen an und ermöglicht Interessenten eine einfache Kontaktaufnahme. Zusätzliche Funktionen beinhalten die Suche nach Hunden nach Kriterien wie Alter oder Größe sowie eine übersichtliche Darstellung der verfügbaren Tiere.

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="SheltonAdoption.AdoptionGui">
+  <grid id="27dc6" binding="windowPanel" layout-manager="GridLayoutManager" row-count="3" column-count="3" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="-1">
+    <margin top="0" left="0" bottom="0" right="0"/>
+    <constraints>
+      <xy x="20" y="20" width="682" height="557"/>
+    </constraints>
+    <properties>
+      <background color="-206992"/>
+    </properties>
+    <border type="none"/>
+    <children>
+      <component id="8a94d" class="javax.swing.JButton" binding="ShowFamilieButton">
+        <constraints>
+          <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="300" height="100"/>
+          </grid>
+        </constraints>
+        <properties>
+          <font name="Monaco" size="18" style="1"/>
+          <icon value="SheltonAdoption/images/maison-familiale.png"/>
+          <text value="Users"/>
+        </properties>
+      </component>
+      <component id="56238" class="javax.swing.JButton" binding="ShowAnimalsButton">
+        <constraints>
+          <grid row="1" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="300" height="100"/>
+          </grid>
+        </constraints>
+        <properties>
+          <font name="Monaco" size="18" style="1"/>
+          <icon value="SheltonAdoption/images/labrador.png"/>
+          <text value="Animals"/>
+        </properties>
+      </component>
+      <component id="25df8" class="javax.swing.JButton" binding="SearchButton">
+        <constraints>
+          <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="300" height="100"/>
+          </grid>
+        </constraints>
+        <properties>
+          <font name="Monaco" size="18" style="1"/>
+          <icon value="SheltonAdoption/images/symbole-de-linterface-de-recherche.png"/>
+          <text value="Requests"/>
+        </properties>
+      </component>
+      <component id="f2657" class="javax.swing.JButton" binding="LogOutButton">
+        <constraints>
+          <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="9" fill="0" indent="0" use-parent-layout="false">
+            <preferred-size width="30" height="40"/>
+          </grid>
+        </constraints>
+        <properties>
+          <icon value="SheltonAdoption/images/deconnecter.png"/>
+          <text value="Log out"/>
+        </properties>
+      </component>
+      <component id="1502b" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+        </constraints>
+        <properties>
+          <font name="Monaco" size="18" style="1"/>
+          <text value="Welcome Back "/>
+        </properties>
+      </component>
+    </children>
+  </grid>
+</form>

@@ -1,0 +1,240 @@
+\section{Requirements}
+\subsection{Website}
+
+\subsubsection*{Functional Requirements:}
+\begin{enumerate}
+    \item \textbf{Language:}
+        \begin{itemize}
+            \item Page has to be in german language due to its location
+        \end{itemize}
+    \item \textbf{User Authentication:}
+        \begin{itemize}
+            \item Users can create accounts and log in.
+            \item Admins have special access rights.
+        \end{itemize}
+    
+    \item \textbf{Adoption Requests:}
+        \begin{itemize}
+            \item Registered users can submit adoption requests for dogs.
+            \item Admins can review and approve/reject adoption requests.
+        \end{itemize}
+    
+    \item \textbf{Donation Feature:}
+        \begin{itemize}
+            \item Integration with PayPal or similar service for monetary donations.
+            \item Donation tracking and reporting for admins.
+        \end{itemize}
+    
+    \item \textbf{Contact Form:}
+        \begin{itemize}
+            \item A contact form for general inquiries, feedback, and specific requests.
+            \item Fields for name, email, subject, message, etc.
+        \end{itemize}
+    
+    \item \textbf{Location Dropdown Menu:}
+        \begin{itemize}
+            \item A dropdown menu listing different shelter locations, including "Frankfurt am Main."
+            \item Each location links to its respective shelter page.
+        \end{itemize}
+    
+    \item \textbf{Header, Footer, and Navigation:}
+        \begin{itemize}
+            \item Header: Links to key pages (Home, About, Adopt, Donate, Contact).
+            \item Footer: Additional links (Privacy Policy, Terms of Use, Social Media, etc.).
+            \item Left-side menu: Provides easy navigation across the website sections.
+        \end{itemize}
+\end{enumerate}
+
+\subsection*{Non-Functional Requirements:}
+\begin{enumerate}
+    \item \textbf{Usability:}
+        \begin{itemize}
+            \item Intuitive and user-friendly interface for users of all technical levels.
+            \item Mobile responsiveness for access on various devices.
+        \end{itemize}
+    
+    \item \textbf{Security:}
+        \begin{itemize}
+            \item Secure user authentication and data encryption.
+            \item Protection against potential cyber threats.
+        \end{itemize}
+    
+    \item \textbf{Performance:}
+        \begin{itemize}
+            \item Fast loading times for pages and resources.
+            \item Scalability to handle increased traffic during peak times.
+        \end{itemize}
+    
+    \item \textbf{Compatibility:}
+        \begin{itemize}
+            \item Cross-browser compatibility (Chrome, Firefox, Safari, etc.).
+            \item Compatibility with different devices (desktops, tablets, mobiles).
+        \end{itemize}
+    
+    \item \textbf{Maintenance and Support:}
+        \begin{itemize}
+            \item Regular updates and maintenance to ensure functionality.
+            \item Provide support for users encountering issues or needing assistance.
+        \end{itemize}
+    
+
+\end{enumerate}
+\clearpage
+\subsection{Database}
+Database needs the following tables: 
+
+\begin{table}[h]
+    
+    \textbf{Admin Table}\\
+    \label{tab:admin}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \textbf{ID} &
+        \textbf{Name} & 
+        \textbf{Lastname} &
+        \textbf{Email} & 
+        \textbf{UserId} 
+        \\
+        \hline
+        
+    \end{tabular}
+
+    \vspace{10pt}
+
+    \textbf{Dog Table}\\
+    \label{tab:dog}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{\uline{dogId}} &
+        \textbf{name} &
+        \textbf{breedID} &
+        \textbf{birthDate} &
+        \textbf{colorId} &
+        \textbf{height} &
+        \textbf{weight} &
+        \textbf{chipNr} &
+        \textbf{shelterID} &
+        \hline
+        \textbf{information} &
+        \textbf{sexID}&
+        \textbf{statusID}
+        \\
+
+        \hline
+
+    \end{tabular}
+
+    \vspace{10 pt}
+
+    \textbf{Shelter Table}\\
+    \label{tab:shelter}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{\uline{id}} &
+        \textbf{city} &
+        \textbf{adminID} \\
+        \hline
+
+    \end{tabular}
+
+%    \vspace{10pt}
+
+%    \textbf{User Table}\\
+%    \label{tab:user}
+%    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+%        \hline
+%        \textbf{ID} &
+%        \textbf{Name} &
+%        \textbf{Lastname} &
+%        \textbf{Email} &
+%        \textbf{Street} &
+%        \textbf{LoginID} &
+%        \textbf{Plz} &
+%        \textbf{Phone} \\
+%        \hline
+%    \end{tabular}
+
+    \vspace{10pt}
+
+      \textbf{Request Table}\\
+    \label{tab:request}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{\uline{RequestID}}  &
+        \textbf{dogID} &
+        \textbf{name} &
+        \textbf{tel} &
+        \textbf{email} &
+        \textbf{information} &
+        \textbf{requestDate} &
+        \textbf{requestStatus} &
+        \hline
+        \textbf{requestComment} \\
+        \hline
+    \end{tabular}
+
+    \vspace{10pt}
+
+      \textbf{Status Table}\\
+    \label{tab:status}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{\uline{Status ID}} &
+        \textbf{Name} \\
+        \hline
+
+    \end{tabular}
+
+    \vspace{10pt}
+
+      \textbf{Breed Table}\\
+    \label{tab:breed}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{\uline{Breed ID}} &
+        \textbf{Name} \\
+        \hline
+    \end{tabular}
+
+    \vspace{10pt}
+
+      \textbf{Color Table}\\
+    \label{tab:color}
+    \begin{tabular}{|c|c|}
+        \hline
+        \textbf{\uline{Color ID}} &
+        \textbf{Name} \\
+        \hline
+    \end{tabular}
+
+%    \vspace{10pt}
+
+%      \textbf{PLZ Table}\\
+%    \label{tab:color}
+%    \begin{tabular}{|c|c|}
+%        \hline
+%        \textbf{PLZ} &
+%        \textbf{City} \\
+%        \hline
+%    \end{tabular}
+
+    \vspace{10pt}
+
+      \textbf{Login Table}\\
+    \label{tab:color}
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{\uline{ID}} &
+        \textbf{Username} &
+        \textbf{Password} &
+        \textbf{CreatedAt} &
+        \textbf{LastLogin} &
+        \textbf{Status} &
+        \textbf{passwordHash}\\
+        \hline
+    \end{tabular}
+\end{table}
+The above shown tables should be included in the database to guarantee the functionality. Multiple users can access them at the same time such as one user trough multiple instances (Website and app)
+\clearpage
+\subsection{App}
+

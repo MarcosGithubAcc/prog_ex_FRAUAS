@@ -1,0 +1,45 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{color}
+\usepackage{graphicx}
+
+\definecolor{lbcolor}{rgb}{0.9,0.9,0.9}  
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titlespacing{\section}{0pt}{*4}{*1.5}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\title{Wuffifreun.de}
+\author{Clara Meyer\\
+        Marc Ureche \\ 
+        Baba Alimou Barry \\ 
+        Paulin Lumiere Ngouenet Fouelefack \\
+        Julian Siefert }
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\include{introduction.tex}
+\include{requirements.tex}
+\include{design.tex}
+\include{goal.tex}
+%\include{changelog.tex}
+%\include{sprint1}
+%\include{Server.tex}
+\include{development}
+\include{coworking}
+\include{final}
+\end{document}

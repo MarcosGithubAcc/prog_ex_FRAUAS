@@ -1,0 +1,74 @@
+\section{Development}
+\subsection{Server}
+As in Section Server-Specifactions the server had to be set up with an OS in this particular project we choose Linux Debian 12 to.
+Hosting a Webserver, Database on this server guarantees a good acessability 
+\subsection{Website}
+Website will be made with typo 3 to ensure that all parts are covered and its easy to introduce the customer to the authorship. Available via https://www.wuffifreun.de/typo3
+\subsubsection{First Steps}
+As mentioned before the Typo3 installation has to be done. We use Typo3 Version 12.4.7 as it was the newest Version at the beginning of our project. The installation was done after installing the Webserver and the Database because of the dependencies. 
+\subsubsection{Getting used to}
+First of all steps in developing is getting used to the environment you are working with and the fact that you never heard of typoscript, a php bases scriptinglanguage to define the provided data for the sites. As well as a return to HTML and PHP itself. 
+There are a lot of good tutorials out there which provide you the needed information and accessories to archive the project goals. 
+\subsubsection{Analysis}
+For the analysis part we took care of the Requirements for our websites as earlier mentioned. Therefore we brainstormed and came to the conclusion that a simple template could make it with a Header, Menu, Sidebar and a Mainpart to provide the user with information. 
+Also on the right side of the homepage there should be a login prompt for the admins and some information like previous donations etc. 
+First impression can be found in the Design section. The following parts are implemented in the website: 
+\begin{itemize}
+    \item Header
+    \item Menu
+    \item Left menu 
+    \item Main Container 
+    \item Right Container 
+    \item Footer 
+\end{itemize}
+So how to archive this? First of all we need the html template in which we define the layout of the site shown to the user. Here we define several nested <div> Tags called containers later on. 
+After this the top menu was also implemented with Javascript and several links redirecting to the following pages: 
+\begin{itemize}
+    \item Home 
+    \item Dogs
+    \begin{itemize}
+        \item Dogs
+        \item Conveyed
+    \end{itemize}
+    \item Contact
+    \item FAQ
+    \item Requests - Just available for admins
+\end{itemize}
+Below this we have the main content part. Left side to show a random dog which is available from the list of dogs from the database. 
+There is a PHP-Script working in the background which retrieves the SQL Query for All Dogs which have the statusID = 1 and Limits the query to 1 after ordered by RAND(). A simple way to retrieve a random row from the selection. This is then put into a table and shown to the user. 
+The login prompt on the right side is an extension from typo3 where the frontendusers are registered such as in our project the admin which can open the aditional site requests. Coming back later to this. 
+
+The footer provides just some additional infomation such as a link to the imprint or datapocilies. 
+
+Coming to the extra content which is shown on the different sides: 
+\begin{itemize}
+    \item Start: Here we got the daily news feed which provides several informations regarding the dogs and the activities to the user. 
+   
+    \item Dogs: Here the actual dogs which are able to be adopted are listed and the informations about these dogs are provided to the user such as Name, Breed, Weight, Size, Sex and additional information such as behaviour. On the left side there is also a prompt for the user to select a dog from the list. 
+    There are two PHP Scripts working with SQL querys to retrieve the data. In the form the data from the maincontent is retrieved, stored in a textfile and then  put ithe form. The functionality is shown below: 
+
+  \begin{figure}[ht]
+    \centering
+     \includegraphics[width=0.8\textwidth]{Pictures/Website/Flow-Request.png}
+      \caption{Flow Chart Dog Request}
+       \label{Flow-Request}
+\end{figure}
+
+\item Conveyed: Here there is an overview of the already conveyed dogs who found new families.
+\item FAQ: Just a info for the frequently asked questions
+\item Contact: A possibility to send complex requests on the Team such as the possibility of donations or working together. Its automation sends a Copy of the form as a email to the one who requests from the admins email bello@wuffifreun.de 
+\end{itemize}
+
+\subsection{Database}
+Database is hosted in MariaDB and will be managed trough phpmyadmin webinterface on \\
+\href{http://www.wuffifreun.de/phpmyadmin}{/phpmyadmin}
+
+Therefore we used the previous shown databasemodel to obtain all functionalities and reduce redundancies as well. We brang it to a normalform as it is usual. The different tables included make it easy to structure the content. For security aspects we created multiple databaseusers such as the phpquery user which is only allowed to insert into the request table and select data from the other tables of database shelter. The dbconnect user is allowed to change everything in the database due to is cascaded login trough a hashfunction and the data stored in logins.
+The admin user is the rootuser as well which has all the privileges.
+
+
+\subsection{Desktop-App}
+Desktop app will be made within the java language to ensure the availability for windows, macos etc. 
+
+
+

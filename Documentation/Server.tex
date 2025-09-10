@@ -1,0 +1,136 @@
+\lstset{  
+language=bash,  
+tabsize=4,  
+basicstyle=\ttfamily,  
+backgroundcolor=\color{lbcolor},  
+showstringspaces=false  
+}
+\section{Setting up the server- Specifications}
+\subsection{OS Debian 12 - "Bookworm"}
+Debian 12, codenamed "Bookworm," is the latest stable release of the Debian operating system. It is renowned for its commitment to free and open-source software, making it a popular choice among developers, system administrators, and enthusiasts.
+
+\begin{itemize}
+  \item Based on a rock-solid foundation, Debian 12 features a robust and stable core that is suitable for servers, desktops, and embedded systems.
+  \item It includes an extensive selection of software packages available through its package management system, APT, ensuring a vast array of applications for various needs.
+  \item Debian 12 prioritizes security, offering regular updates and long-term support, making it a reliable choice for critical systems.
+  \item The Debian community fosters a collaborative environment, where users and contributors work together to improve the distribution.
+\end{itemize}
+
+
+\subsection{Webserver}
+\subsection{Apache2}
+Apache2, officially known as the "Apache HTTP Server," is a widely used, open-source web server software. It is renowned for its stability and flexibility, allowing the hosting of websites and web applications on the internet. Apache2 supports various operating systems, including Linux, Windows, and macOS, and offers a variety of modules and extensions to customize its functionality. Notably, it supports PHP for dynamic web pages. With a large and active community, Apache2 continues to undergo development and receive support. It is suitable for hosting providers, corporate web servers, and individual website operators. Configuration is performed through text files, enabling high levels of customization. Apache2 is the most widely used web server software on the internet, playing a vital role in the World Wide Web.
+
+\subsection{Database - MariaDB} 
+MariaDB is an open-source relational database management system (RDBMS) that was developed as a fork of MySQL. It is known for its robust, scalable, and high-performance database capabilities. MariaDB is widely used for storing and managing structured data in various applications, from small websites to large enterprises. It offers features like ACID compliance, replication, and strong data security. MariaDB is a popular choice for developers and businesses looking for a powerful and cost-effective database solution.
+
+\subsection{phpMyAdmin}
+phpMyAdmin is an open-source web-based tool for managing and administering MySQL and MariaDB databases. It provides a user-friendly graphical interface for performing various database tasks, including creating, modifying, and deleting databases, tables, and records. phpMyAdmin simplifies database administration, allowing users to execute SQL queries, import and export data, and manage user permissions. It is a valuable resource for database administrators, developers, and website owners seeking an accessible and efficient means of handling database-related tasks.
+\clearpage
+\subsection{TYPO3 Opportunities:}
+\begin{itemize}
+  \item Flexibility
+  \item Rich Content Management
+  \item Multilingual Support
+  \item Extensions
+  \item Customization
+  \item Security
+  \item SEO-Friendly
+  \item Community Support
+  \item Accessibility
+  \item Integration
+  \item Content Approval Workflow
+  \item Open Source
+\end{itemize}
+
+
+\subsection{Server initialisation and user account}
+Initialised Server on Debian 12 
+//
+The Login to the server is done via SSH for the root access and the configuration. After this is finally done it ist just necessary to establish, this connection for maintenance. The other accesses to the server are made via the websites https://wuffifreun.de/phpmyadmin for a GUI to edit the database structures make querys etc.  \\ 
+Another option is https://www.wuffifreun.de/typo3 to get into the backend of the Typo3 distribution to post and edit pages. There are several accounts necessary due to the fact that there are publishers that may edit sites and provide content like updates for new dogs etc. 
+
+\begin{lstlisting}
+ssh root@85.215.55.219 
+\end{lstlisting}
+After this the root password is required
+The first step is to create an extra account with superuser permissions 
+\begin{lstlisting}
+root@localhost:~# adduser admin
+\end{lstlisting}
+Now the following output contains a prompt to enter the name of the user room number etc. for our work its will work fine with just the full name as an example
+\begin{lstlisting}
+Adding user `admin' ...
+Adding new group `admin' (1000) ...
+Adding new user `admin' (1000) with group `admin (1000)' ...
+Creating home directory `/home/admin' ...
+Copying files from `/etc/skel' ...
+New password: 
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for admin
+Enter the new value, or press ENTER for the default
+	Full Name []: Julian Siefert
+	Room Number []: 
+	Work Phone []: 
+	Home Phone []: 
+	Other []: 
+Is the information correct? [Y/n] y
+Adding new user `admin' to supplemental / extra groups `users' ...
+Adding user `admin' to group `users' ...
+\end{lstlisting}
+After this it is necessary to provide the admin user with the superuser permissions 
+\begin{lstlisting}
+root@localhost:~# usermod -aG sudo admin
+\end{lstlisting}
+Now we can check if the admin user got provided with the correct group inheritance
+\begin{lstlisting}
+root@localhost:~# getent group sudo
+sudo:x:27:admin
+\end{lstlisting}
+Login with superuser rights into the admin user
+\begin{lstlisting}
+root@localhost:~# su - admin
+\end{lstlisting}
+To check if everything worked well we need to try the superuser permissions on the admin user with: 
+\begin{lstlisting}
+admin@localhost:~$ sudo ls -la /root
+[sudo] password for admin: 
+total 20
+drwx------  3 root root 4096 May 31 04:38 .
+drwxr-xr-x 18 root root 4096 Oct 31 10:13 ..
+-rw-r--r--  1 root root  571 Apr 10  2021 .bashrc
+-rw-r--r--  1 root root  161 Jul  9  2019 .profile
+\end{lstlisting}
+Everything is ok and works fine now we got an account for the following steps.
+\subsection{Updating Packages}
+With
+\begin{lstlisting}
+    admin@localhost:~$ sudo apt update
+\end{lstlisting}
+we make sure that we got the actual updated packages.
+\begin{lstlisting}
+admin@localhost:~$ sudo apt update
+
+Fetched 25.2 MB in 2s (10.4 MB/s)                                
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+52 packages can be upgraded. Run 'apt list --upgradable' to see them.    
+\end{lstlisting}
+\subsection{Installation Frontend}
+Now we install package dependencies for TYPO3 CMS using the apt install command below. With this command, we install the LAMP Stack (Apache2, MariaDB, PHP) with additional PHP extensions and the Composer as a PHP dependency manager. MariaDB is our database and Apache2 the webserver we are working with
+\begin{lstlisting}
+    sudo apt install apache2 mariadb-server composer php php-common
+    php-mysql libapache2-mod-php php-gd php-curl php-json php-xmlrpc 
+    php-intl php-bcmath php-zip php-apcu php-mbstring php-fileinfo 
+    php-xml php-soap
+\end{lstlisting}
+
+The components were installed sucessfully and we have to make sure that all dependencies are working. To make this we will need to enter 
+\begin{lstlisting}
+sudo systemctl is-enabled apache2
+sudo systemctl status apache2
+\end{lstlisting}
+https://www.howtoforge.com/tutorial/debian-typo3-apache-installation/
+
